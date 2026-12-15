@@ -14,35 +14,42 @@ const daysBetween = (a, b) => Math.round((parseDate(b) - parseDate(a)) / 8640000
 const todayISO = () => isoDate(new Date());
 
 // ---------- Übungen ----------
+// Haltung bei allen Oberkörperübungen und Hüftmaschine (seit 1.11, Empfehlung der Diagnostik vom 15.12.2026)
+const HALTUNG = ' Haltung: Schultern nach hinten-unten, Kopf nach hinten (Kinn leicht zurück).';
+const EINARMIG = ' Geht auch einarmig.';
+const NEU_AB = '2026-12-16'; // neue Bausteine aus 1.11 erst ab diesem Tag, ältere Einheiten bleiben unverändert
 // reps: Ziel-Wiederholungen je Satz (bei Spannen die Obergrenze), kg: Startgewicht,
 // step: Steigerung in kg (0 = keine), bw: Körpergewicht (kg = Zusatzgewicht)
 const EX = {
-  latzug_a:      { name: 'Latzug', reps: [12, 10, 8], kg: 55, step: 2.5, hint: 'Zur oberen Brust ziehen, Schulterblätter nach hinten-unten.' },
+  latzug_a:      { name: 'Latzug', reps: [12, 10, 8], kg: 55, step: 2.5, hint: 'Zur oberen Brust ziehen, Schulterblätter nach hinten-unten.' + HALTUNG + EINARMIG },
   beinpresse:    { name: 'Beinpresse', reps: [12, 10, 8], kg: 80, step: 5, hint: 'Tempo: hochdrücken zügig, ablassen langsam (3 s) – trainiert auch die Schnellkraft, mit der man ein Stolpern abfängt. Füße schulterbreit, eher hoch auf der Platte (knieschonend). Knie oben nicht ganz durchstrecken, Tiefe schmerzfrei.' },
-  rudermaschine: { name: 'Rudermaschine', reps: [12, 10, 8], kg: 55, step: 2.5, hint: 'Aufrecht sitzen, Ellbogen eng am Körper.' },
-  brustpresse_a: { name: 'Brustpresse', reps: [12, 10, 8], kg: 37.5, step: 2.5, hint: 'Kontrolliert zurück, Schultern unten.' },
+  rudermaschine: { name: 'Rudermaschine', reps: [12, 10, 8], kg: 55, step: 2.5, hint: 'Aufrecht sitzen, Ellbogen eng am Körper.' + HALTUNG + EINARMIG },
+  brustpresse_a: { name: 'Brustpresse', reps: [12, 10, 8], kg: 37.5, step: 2.5, hint: 'Kontrolliert zurück, Schultern unten.' + HALTUNG + EINARMIG },
   beinbeuger_a:  { name: 'Beinbeuger', reps: [10, 10, 10], kg: 50, step: 5, hint: 'Langsam ablassen (3 s).' },
   hyperext:      { name: 'Hyperextensions', reps: [20, 20, 20], range: '15–20', kg: 0, step: 0, bw: true, hint: 'Nur bis zur Körperlinie hochkommen, nicht überstrecken.' },
   hipthrust:     { name: 'Hip Thrust', extra: true, reps: [12, 12, 12], range: '10–12', kg: 60, step: 5, hint: 'Oben 1 s halten, Gesäß anspannen, kein Hohlkreuz.' },
   waden:         { name: 'Waden heben', extra: true, reps: [15, 15], kg: 0, step: 0, bw: true, hint: 'Langsam, 3 s ablassen – stärkt Fuß und Achillessehne. Nur schmerzfrei.' },
 
-  latzug_b:      { name: 'Latzug', reps: [12, 10, 8], kg: 50, step: 2.5, hint: 'Etwas leichter als am Dienstag, dafür sauber bis zur Brust.' },
+  latzug_b:      { name: 'Latzug', reps: [12, 10, 8], kg: 50, step: 2.5, hint: 'Etwas leichter als am Dienstag, dafür sauber bis zur Brust.' + HALTUNG + EINARMIG },
   goblet:        { name: 'Goblet Squats', reps: [12, 10, 8], kg: 12, step: 2, hint: 'Tempo: hoch zügig, runter langsam (3 s) – trainiert auch die Schnellkraft, mit der man ein Stolpern abfängt. Mit Kurzhantel, Ziel 16 kg × 12. Auf eine Bank setzen, falls das Knie meckert.' },
-  rudern_l:      { name: 'Einarmiges Rudern links', reps: [12, 10, 8], kg: 20, step: 2, pair: 'rudern_r', hint: 'Rücken gerade, Hantel zur Hüfte ziehen.' },
-  rudern_r:      { name: 'Einarmiges Rudern rechts', reps: [12, 10, 8], kg: 20, step: 2, pair: 'rudern_l', hint: 'Rücken gerade, Hantel zur Hüfte ziehen.' },
-  brustpresse_b: { name: 'Brustpresse', reps: [12, 10, 8], kg: 35, step: 2.5, hint: 'Kontrolliert zurück, Schultern unten.' },
+  rudern_l:      { name: 'Einarmiges Rudern links', reps: [12, 10, 8], kg: 20, step: 2, pair: 'rudern_r', hint: 'Rücken gerade, Hantel zur Hüfte ziehen.' + HALTUNG },
+  rudern_r:      { name: 'Einarmiges Rudern rechts', reps: [12, 10, 8], kg: 20, step: 2, pair: 'rudern_l', hint: 'Rücken gerade, Hantel zur Hüfte ziehen.' + HALTUNG },
+  brustpresse_b: { name: 'Brustpresse', reps: [12, 10, 8], kg: 35, step: 2.5, hint: 'Kontrolliert zurück, Schultern unten.' + HALTUNG + EINARMIG },
   beinbeuger_b:  { name: 'Beinbeuger', reps: [12, 10, 10], kg: 50, step: 5, hint: 'Langsam ablassen (3 s).' },
   // bis 1.6 ein gemeinsamer Eintrag für beide Beine – bleibt für ältere Einheiten lesbar
   bulgarian:     { name: 'Bulgarian Split Squats', extra: true, reps: [10, 10], range: '8–10 je Bein', kg: 0, step: 0, bw: true, hint: 'Kurze Schrittstellung, Hand an einer Stange. Tiefe nach Kniegefühl – zugleich Balance-Training.' },
   // seit 1.7 je Bein getrennt, damit ein Seitenunterschied sichtbar wird (Verdacht 01.11.2026: rechtes Bein schwächer)
   bulgarian_l:   { name: 'Bulgarian Split Squats links', extra: true, reps: [10, 10], range: '8–10', kg: 0, step: 0, bw: true, pair: 'bulgarian_r', legacy: 'bulgarian', hint: 'Linkes Bein vorn arbeitet, rechter Fuß hinten auf der Bank. Kurze Schrittstellung, Hand an einer Stange, Tiefe nach Kniegefühl. Beide Seiten gleich viele Wiederholungen – die schwächere Seite gibt die Zahl vor. Hoch zügig, runter langsam (3 s).' },
   bulgarian_r:   { name: 'Bulgarian Split Squats rechts', extra: true, reps: [10, 10], range: '8–10', kg: 0, step: 0, bw: true, pair: 'bulgarian_l', legacy: 'bulgarian', hint: 'Rechtes Bein vorn arbeitet, linker Fuß hinten auf der Bank. Kurze Schrittstellung, Hand an einer Stange, Tiefe nach Kniegefühl. Beide Seiten gleich viele Wiederholungen – die schwächere Seite gibt die Zahl vor. Hoch zügig, runter langsam (3 s).' },
-  seitheben:     { name: 'Seitheben', extra: true, reps: [15, 15], range: '12–15', kg: 5, step: 1, hint: 'Nur bis Schulterhöhe.' },
+  seitheben:     { name: 'Seitheben', extra: true, reps: [15, 15], range: '12–15', kg: 5, step: 1, hint: 'Nur bis Schulterhöhe.' + HALTUNG + EINARMIG },
   beineheben:    { name: 'Beine heben / Crunch', extra: true, reps: [12, 12], kg: 0, step: 0, bw: true, hint: 'Rücken bleibt am Boden bzw. an der Lehne.' },
+  // seit 1.11: Hüftmaschine – Abduktion fordernd (Di und Do), Adduktion weniger intensiv (nur Do)
+  abduktion:     { name: 'Hüftabduktion (Maschine)', extra: true, since: NEU_AB, reps: [12, 12, 12], range: '10–12', kg: 0, step: 5, hint: 'Fordernd: die letzten Wiederholungen sollen schwer fallen. Aufrecht sitzen, Rücken an der Lehne, Polster außen am Knie. Knie nach außen drücken, 1 s halten, langsam zurück (3 s).' + HALTUNG },
+  adduktion:     { name: 'Hüftadduktion (Maschine)', extra: true, since: NEU_AB, reps: [15, 15], range: '12–15', kg: 0, step: 5, hint: 'Weniger intensiv als die Abduktion: leichtes Gewicht, 2–3 Wdh. „im Tank“. Polster innen am Knie, kontrolliert zusammendrücken, langsam öffnen (3 s). Nur schmerzfrei.' + HALTUNG },
 };
 
-const KRAFT_A = { app: ['latzug_a', 'beinpresse', 'rudermaschine', 'brustpresse_a', 'beinbeuger_a', 'hyperext'], extra: ['hipthrust', 'waden'] };
-const KRAFT_B = { app: ['latzug_b', 'goblet', 'rudern_l', 'rudern_r', 'brustpresse_b', 'beinbeuger_b'], extra: ['bulgarian_l', 'bulgarian_r', 'seitheben', 'beineheben'] };
+const KRAFT_A = { app: ['latzug_a', 'beinpresse', 'rudermaschine', 'brustpresse_a', 'beinbeuger_a', 'hyperext'], extra: ['abduktion', 'hipthrust', 'waden'] };
+const KRAFT_B = { app: ['latzug_b', 'goblet', 'rudern_l', 'rudern_r', 'brustpresse_b', 'beinbeuger_b'], extra: ['abduktion', 'adduktion', 'bulgarian_l', 'bulgarian_r', 'seitheben', 'beineheben'] };
 
 const DEV_STUDIO = ['Ergometer', 'Rudergerät', 'Crosstrainer'];
 const DEV_OUT = ['Rad outdoor', 'Gehen outdoor', 'Schwimmen', 'Nordic Walking', 'Lauf-Geh-Wechsel'];
@@ -72,6 +79,14 @@ const HOME_MOBILITY = [
   'Brustwirbelsäule drehen im Vierfüßlerstand',
   'Schulterblätter nach hinten-unten ziehen',
 ];
+// Haltungsübungen zuhause (seit 1.11): Mo, Mi, Fr und So – jeden 2. Tag im Wechsel mit den Studiotagen
+const HALTUNG_LIST = [
+  'Frontziehen mit Theraband – 2 × 15: Arme gestreckt auf Brusthöhe, eng am Körper nach hinten-unten ziehen; Brustbein hoch, Handgelenke gerade',
+  'Rudern mit Theraband – 2 × 15: Ellbogen 90°, eng am Körper nach hinten ziehen, Schulterblätter zusammen, Schultern weg von den Ohren',
+  'Außenrotation mit Theraband – 2 × 15 je Arm: Oberarm am Körper (Handtuch einklemmen), Ellbogen 90°, Unterarm ca. 90° nach außen drehen',
+  'Bodendrücken in Rückenlage – 2 × 10 s halten: Arme lang, Schultern, Hinterkopf (Kinn leicht zurück) und Lendenwirbelsäule in den Boden drücken',
+];
+const HALTUNG_BLOCK = { type: 'check', key: 'haltung', since: NEU_AB, label: 'Haltungsübungen zuhause', detail: '~10 min · 2 × 15, Pause 45–60 s · Knie leicht gebeugt, Brustbein hoch, Schultern nach hinten-unten', list: HALTUNG_LIST };
 const isHome = mode => mode === 'homeClaude' || mode === 'homeMark';
 const roundsText = min => { const x = Math.round(min / 5) / 2; return `${Math.floor(x)}${x % 1 ? '½' : ''}`; };
 const CIRCUIT = [
@@ -148,7 +163,7 @@ const isMain = kind => isKraft(kind) || kind === 'z2out' || kind === 'sunday';
 function dayTitle(day, mode = 'normal') {
   const w = day.week;
   switch (day.kind) {
-    case 'walk':   return { title: 'Frei', sub: 'Alltag: nach dem Essen 10–15 min gehen' };
+    case 'walk':   return { title: 'Frei', sub: day.date >= NEU_AB ? 'Haltungsübungen zuhause · nach dem Essen 10–15 min gehen' : 'Alltag: nach dem Essen 10–15 min gehen' };
     case 'krafta': return mode === 'minimal'
       ? { title: 'Minimalprogramm', sub: 'Kraftzirkel ohne Geräte statt Kraft A', dur: '20–40 min' }
       : { title: 'Kraft A + Zone 2', sub: 'Studio · App „Ganzkörper mit Beinpresse“', dur: '~80 min' };
@@ -156,7 +171,7 @@ function dayTitle(day, mode = 'normal') {
     case 'kraftb': return mode === 'minimal'
       ? { title: 'Minimalprogramm', sub: 'Kraftzirkel ohne Geräte statt Kraft B', dur: '20–40 min' }
       : { title: 'Kraft B + Zone 2', sub: 'Studio · App „Ganzkörper mit Goblet Squats“', dur: '~80 min' };
-    case 'opt':    return { title: 'Frei – optional locker', sub: '30–45 min draußen, kein Muss' };
+    case 'opt':    return { title: 'Frei – optional locker', sub: day.date >= NEU_AB ? 'Haltungsübungen zuhause · 30–45 min draußen, kein Muss' : '30–45 min draußen, kein Muss' };
     case 'free':   return { title: 'Frei', sub: 'Wochenplanung & Einkauf – Ruhetag vor dem Sonntag' };
     case 'sunday':
       if (mode === 'homeClaude') return { title: 'Zuhause Claude · Zirkel', sub: 'Zone-2-Zirkel mit Band und Hanteln + Balance + Griff + Mobility', dur: `~${sundayMinutes(w) + 25} min` };
@@ -174,8 +189,12 @@ function kraftHint(w) {
   return 'Satzpause 60–90 s · Doppelte Progression: alle Sätze am oberen Ende sauber geschafft → nächstes Mal mehr Gewicht. 1–2 Wdh. „im Tank“.';
 }
 
-// Ablauf einer Einheit als Liste von Bausteinen
+// Ablauf einer Einheit als Liste von Bausteinen; Bausteine mit „since“ erst ab diesem Tag (seit 1.11)
 function blocksFor(day, mode = 'normal') {
+  const isNew = b => b.since || (b.type === 'ex' && EX[b.id].since);
+  return blocksForAll(day, mode).filter(b => !isNew(b) || day.date >= isNew(b));
+}
+function blocksForAll(day, mode = 'normal') {
   const w = day.week;
   const sets = mode === 'easy' ? 2 : w.sets;
   const strength = ids => ids.map(id => ({ type: 'ex', id, sets: Math.min(EX[id].reps.length, sets) }));
@@ -186,7 +205,7 @@ function blocksFor(day, mode = 'normal') {
   ];
   switch (day.kind) {
     case 'walk':
-      return [{ type: 'check', key: 'walk', label: 'Nach dem Essen gehen', detail: '10–15 min' }];
+      return [HALTUNG_BLOCK, { type: 'check', key: 'walk', label: 'Nach dem Essen gehen', detail: '10–15 min' }];
     case 'krafta':
     case 'kraftb': {
       if (mode === 'minimal') return minimal;
@@ -197,7 +216,7 @@ function blocksFor(day, mode = 'normal') {
         balance,
         { type: 'head', label: a ? 'Kraft A · App-Vorlage' : 'Kraft B · App-Vorlage', hint: kraftHint(w) },
         ...strength(k.app),
-        { type: 'head', label: 'Zusatzübungen', hint: 'Im Anschluss an die App-Einheit. Bei Zeitmangel zuerst hier kürzen.' },
+        { type: 'head', label: 'Zusatzübungen', hint: day.date >= NEU_AB ? 'Im Anschluss an die App-Einheit. Hüftmaschine zuerst; bei Zeitmangel bei den übrigen Zusatzübungen kürzen.' : 'Im Anschluss an die App-Einheit. Bei Zeitmangel zuerst hier kürzen.' },
         ...strength(k.extra),
         { type: 'cardio', key: 'anhang', label: 'Zone 2 · Ausdauer-Anhang', min: w.anhang,
           dev: a ? DEV_STUDIO : ['Rudergerät', 'Crosstrainer', 'Ergometer'],
@@ -206,10 +225,10 @@ function blocksFor(day, mode = 'normal') {
     }
     case 'z2out':
       return [{ type: 'cardio', key: 'mi', label: 'Zone 2 draußen', min: w.mi, dev: DEV_OUT,
-        hint: 'Erst 5 min ganz locker. Puls ~115–130. Auf der Watch als „Outdoor“-Training aufzeichnen – nur das liefert VO₂max-Schätzungen. Schlechtes Wetter: Nordic Walking, hügelig gehen oder Schwimmbad.' }];
+        hint: 'Erst 5 min ganz locker. Puls ~115–130. Auf der Watch als „Outdoor“-Training aufzeichnen – nur das liefert VO₂max-Schätzungen. Schlechtes Wetter: Nordic Walking, hügelig gehen oder Schwimmbad.' }, HALTUNG_BLOCK];
     case 'opt':
       return [{ type: 'cardio', key: 'fr', label: 'Optional: Zone 2 draußen', min: 30, dev: DEV_OUT,
-        hint: 'Nur wenn Kopf und Zeit es hergeben – Puffer für Ausgefallenes, kein Pflichtprogramm.' }];
+        hint: 'Nur wenn Kopf und Zeit es hergeben – Puffer für Ausgefallenes, kein Pflichtprogramm.' }, HALTUNG_BLOCK];
     case 'free':
       return [];
     case 'sunday': {
@@ -225,6 +244,7 @@ function blocksFor(day, mode = 'normal') {
           balance,
           { type: 'check', key: 'hang', label: 'Hängen an der Klimmzugstange', detail: '3 × 20–30 s (Füße dürfen den Boden berühren) · Band auseinanderziehen 2 × 15' },
           { type: 'check', key: 'yoga', label: 'Mobility auf der Matte', detail: '10 min', list: HOME_MOBILITY },
+          HALTUNG_BLOCK,
         ];
       }
       if (mode === 'homeMark') {
@@ -236,6 +256,7 @@ function blocksFor(day, mode = 'normal') {
           balance,
           { type: 'check', key: 'hang', label: 'Hängen an der Klimmzugstange', detail: '3 × 20–30 s (Füße dürfen den Boden berühren)' },
           { type: 'check', key: 'yoga', label: 'Stretch', rot: [3, 'Stretch'], detail: 'Mark Lauren · Dehnübungen (DE) · laut Video – eine andere Nummer ist genauso gut' },
+          HALTUNG_BLOCK,
         ];
       }
       if (w.iv && mode !== 'easy') {
@@ -243,13 +264,13 @@ function blocksFor(day, mode = 'normal') {
           { type: 'intervals', n: w.iv[0], d: w.iv[1], hr: IV_HR[w.phase] },
           { type: 'cardio', key: 'so', label: 'Ausdauer gesamt', min: ivMinutes(w), dev: DEV_STUDIO,
             hint: `10 min einrollen · ${w.iv[0]} × ${w.iv[1]} min zügig-hart mit je 3 min locker · 5–10 min ausrollen.` },
-          balance, yoga,
+          balance, yoga, HALTUNG_BLOCK,
         ];
       }
       return [
         { type: 'cardio', key: 'so', label: 'Zone 2 · Studio', min: sundayMinutes(w), dev: DEV_STUDIO,
           hint: 'Erste 5 min ganz locker, dann gleichmäßig ~115–130. Geräte gern abwechseln.', z2: true },
-        balance, yoga,
+        balance, yoga, HALTUNG_BLOCK,
       ];
     }
   }

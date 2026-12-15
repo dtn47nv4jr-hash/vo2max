@@ -502,7 +502,7 @@ function blockCat(b) {
   if (b.type === 'ex' || b.type === 'circuit') return 'kraft';
   if (b.type === 'intervals') return 'int';
   if (b.type === 'cardio') return 'aus';
-  return { warmup: 'warm', balance: 'bal', yoga: 'mob', hang: 'kraft', prepcals: 'kraft', calsession: 'aus', walk: 'aus' }[b.key] || 'aus';
+  return { warmup: 'warm', balance: 'bal', yoga: 'mob', hang: 'kraft', prepcals: 'kraft', calsession: 'aus', walk: 'aus', haltung: 'kraft' }[b.key] || 'aus';
 }
 function dayCat(kind, mode, w) {
   if (isKraft(kind)) return 'kraft';
@@ -568,7 +568,7 @@ function exHTML(b, s, day) {
   const sets = s.ex[b.id] || defaultSets(b.id, b.sets, day.date);
   const last = lastSets(b.id, day.date);
   const repsText = ex.range || ex.reps.slice(0, sets.length).join('/');
-  const startText = ex.bw ? 'Körpergewicht' : `Start ${deNum(ex.kg)} kg`;
+  const startText = ex.bw ? 'Körpergewicht' : ex.kg ? `Start ${deNum(ex.kg)} kg` : 'Gewicht beim ersten Mal festlegen';
   let suggest = '';
   if (last && ex.step && !day.week.deload && s.mode !== 'easy' && allHit(b.id, last.sets)) {
     const next = Math.max(...normalSets(last.sets).map(x => x.kg || 0)) + ex.step;
@@ -976,8 +976,12 @@ function renderMehr() {
       <li><span class="dot r"></span><b>Rot:</b> ≥ 75, mehrere Abweichungen, Infekt, Schmerz → Ruhetag oder Spaziergang.</li>
       <li>Kopfschmerz am selben Tag zählt als Abweichung (Gelb), ab Stärke 7 Rot.</li>
       <li>Das schlechtere Signal zählt. HRV nur als Trend, nicht für die Tagesentscheidung.</li></ul></details>
+    <details><summary>Haltung</summary><ul>
+      <li>Bei allen Oberkörperübungen: Schultern nach hinten-unten, Kopf nach hinten (Kinn leicht zurück). Die Übungen gehen auch einarmig.</li>
+      <li>Haltungsübungen zuhause Mo · Mi · Fr · So (jeden 2. Tag): Frontziehen, Rudern und Außenrotation mit Theraband je 2 × 15, Bodendrücken 2 × 10 s.</li>
+      <li>Hüftmaschine: Abduktion Di und Do fordernd, Adduktion Do weniger intensiv.</li></ul></details>
     <details><summary>Gewichte steigern</summary><ul>
-      <li>Alle Sätze am oberen Ende sauber geschafft → nächstes Mal +2,5 kg (Oberkörper) bzw. +5 kg (Beinpresse, Hip Thrust, Beinbeuger), Kurzhanteln eine Stufe.</li>
+      <li>Alle Sätze am oberen Ende sauber geschafft → nächstes Mal +2,5 kg (Oberkörper) bzw. +5 kg (Beinpresse, Hip Thrust, Beinbeuger, Hüftmaschine), Kurzhanteln eine Stufe.</li>
       <li>Danach wieder am unteren Ende der Wiederholungen beginnen.</li></ul></details>
     <details><summary>Zeitmangel & schlechtes Wetter</summary><ul>
       <li>Priorität: Di · Do · So → Mi → Anhänge Di/Do → Fr. Zuerst den Anhang kürzen, nicht die Kraft.</li>
@@ -989,7 +993,7 @@ function renderMehr() {
       <li>Intervalle erst nach ärztlicher Freigabe (Belastungs-EKG bis zur Ausbelastung).</li>
       <li>Vorschlag auf Basis deiner Daten, kein ärztlicher Trainingsplan.</li></ul></details>
   </section>
-  <p class="foot muted">Version 1.10 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
+  <p class="foot muted">Version 1.11 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
   return h;
 }
 
@@ -1248,7 +1252,7 @@ function exportCSV() {
     if (!hasProgress(s)) continue;
     const info = dayInfo(state.settings, d);
     const title = info.week ? dayTitle(info, s.mode).title : s.kind;
-    einheiten.push([fmtFull(d), title, info.week ? weekLabel(info.week) : '', STATUS_LABEL[statusOf(d)], s.mode, s.doneOn ? fmtFull(s.doneOn) : '', deNum(s.stand?.l), deNum(s.stand?.r), deNum(s.sit), s.note]);
+    einheiten.push([fmtFull(d), title, info.week ? weekLabel(info.week) : '', STATUS_LABEL[statusOf(d)], s.mode, s.doneOn ? fmtFull(s.doneOn) : '', deNum(s.stand?.l), deNum(s.stand?.r), deNum(s.sit), s.note, s.checks.haltung ? 'ja' : '']);
     for (const [id, sets] of Object.entries(s.ex)) {
       sets.forEach((x, i) => kraft.push([fmtFull(d), title, EX[id].name, i + 1, x.r ?? '', deNum(x.kg || 0), x.ok ? 'ja' : 'nein', x.fast ? 'schnell' : 'normal']));
     }
@@ -1261,7 +1265,7 @@ function exportCSV() {
   }
   const t = todayISO();
   shareFiles([
-    csvFile(`vo2max-einheiten-${t}.csv`, ['Datum', 'Einheit', 'Planwoche', 'Status', 'Variante', 'Erledigt am', 'Einbeinstand links (s)', 'Einbeinstand rechts (s)', 'Aufstehtest 30 s (Wdh.)', 'Notiz'], einheiten),
+    csvFile(`vo2max-einheiten-${t}.csv`, ['Datum', 'Einheit', 'Planwoche', 'Status', 'Variante', 'Erledigt am', 'Einbeinstand links (s)', 'Einbeinstand rechts (s)', 'Aufstehtest 30 s (Wdh.)', 'Notiz', 'Haltungsübungen'], einheiten),
     csvFile(`vo2max-kraft-${t}.csv`, ['Datum', 'Einheit', 'Übung', 'Satz', 'Wdh', 'kg', 'erledigt', 'Ausführung'], kraft),
     csvFile(`vo2max-ausdauer-${t}.csv`, ['Datum', 'Einheit', 'Block', 'Minuten', 'Gerät', 'Puls', 'Watt', 'rpm / Schläge pro min', 'erledigt', 'Stufe', 'Zeit Gerät (min:s)', 'Strecke (m)', 'Schläge', 'Ø /500 m'], ausdauer),
     csvFile(`vo2max-ampel-${t}.csv`, ['Datum', 'Ruhepuls Vortag', 'Vitalwerte', 'Befinden', 'Ampel'], ampel),
