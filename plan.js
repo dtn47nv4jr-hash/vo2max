@@ -43,13 +43,13 @@ const EX = {
   bulgarian_r:   { name: 'Bulgarian Split Squats rechts', extra: true, reps: [10, 10], range: '8–10', kg: 0, step: 0, bw: true, pair: 'bulgarian_l', legacy: 'bulgarian', hint: 'Rechtes Bein vorn arbeitet, linker Fuß hinten auf der Bank. Kurze Schrittstellung, Hand an einer Stange, Tiefe nach Kniegefühl. Beide Seiten gleich viele Wiederholungen – die schwächere Seite gibt die Zahl vor. Hoch zügig, runter langsam (3 s).' },
   seitheben:     { name: 'Seitheben', extra: true, reps: [15, 15], range: '12–15', kg: 5, step: 1, hint: 'Nur bis Schulterhöhe.' + HALTUNG + EINARMIG },
   beineheben:    { name: 'Beine heben / Crunch', extra: true, reps: [12, 12], kg: 0, step: 0, bw: true, hint: 'Rücken bleibt am Boden bzw. an der Lehne.' },
-  // seit 1.11: Hüftmaschine – Abduktion fordernd (Di und Do), Adduktion weniger intensiv (nur Do)
-  abduktion:     { name: 'Hüftabduktion (Maschine)', extra: true, since: NEU_AB, reps: [12, 12, 12], range: '10–12', kg: 0, step: 5, hint: 'Fordernd: die letzten Wiederholungen sollen schwer fallen. Aufrecht sitzen, Rücken an der Lehne, Polster außen am Knie. Knie nach außen drücken, 1 s halten, langsam zurück (3 s).' + HALTUNG },
+  // seit 1.11: Hüftmaschine – Abduktion fordernd (Di und Do, seit 1.11.1 Pflicht in der App-Vorlage), Adduktion weniger intensiv (nur Do, Zusatz)
+  abduktion:     { name: 'Hüftabduktion (Maschine)', since: NEU_AB, reps: [12, 12, 12], range: '10–12', kg: 0, step: 5, hint: 'Fordernd: die letzten Wiederholungen sollen schwer fallen. Aufrecht sitzen, Rücken an der Lehne, Polster außen am Knie. Knie nach außen drücken, 1 s halten, langsam zurück (3 s).' + HALTUNG },
   adduktion:     { name: 'Hüftadduktion (Maschine)', extra: true, since: NEU_AB, reps: [15, 15], range: '12–15', kg: 0, step: 5, hint: 'Weniger intensiv als die Abduktion: leichtes Gewicht, 2–3 Wdh. „im Tank“. Polster innen am Knie, kontrolliert zusammendrücken, langsam öffnen (3 s). Nur schmerzfrei.' + HALTUNG },
 };
 
-const KRAFT_A = { app: ['latzug_a', 'beinpresse', 'rudermaschine', 'brustpresse_a', 'beinbeuger_a', 'hyperext'], extra: ['abduktion', 'hipthrust', 'waden'] };
-const KRAFT_B = { app: ['latzug_b', 'goblet', 'rudern_l', 'rudern_r', 'brustpresse_b', 'beinbeuger_b'], extra: ['abduktion', 'adduktion', 'bulgarian_l', 'bulgarian_r', 'seitheben', 'beineheben'] };
+const KRAFT_A = { app: ['latzug_a', 'beinpresse', 'rudermaschine', 'brustpresse_a', 'beinbeuger_a', 'hyperext', 'abduktion'], extra: ['hipthrust', 'waden'] };
+const KRAFT_B = { app: ['latzug_b', 'goblet', 'rudern_l', 'rudern_r', 'brustpresse_b', 'beinbeuger_b', 'abduktion'], extra: ['adduktion', 'bulgarian_l', 'bulgarian_r', 'seitheben', 'beineheben'] };
 
 const DEV_STUDIO = ['Ergometer', 'Rudergerät', 'Crosstrainer'];
 const DEV_OUT = ['Rad outdoor', 'Gehen outdoor', 'Schwimmen', 'Nordic Walking', 'Lauf-Geh-Wechsel'];
@@ -216,7 +216,7 @@ function blocksForAll(day, mode = 'normal') {
         balance,
         { type: 'head', label: a ? 'Kraft A · App-Vorlage' : 'Kraft B · App-Vorlage', hint: kraftHint(w) },
         ...strength(k.app),
-        { type: 'head', label: 'Zusatzübungen', hint: day.date >= NEU_AB ? 'Im Anschluss an die App-Einheit. Hüftmaschine zuerst; bei Zeitmangel bei den übrigen Zusatzübungen kürzen.' : 'Im Anschluss an die App-Einheit. Bei Zeitmangel zuerst hier kürzen.' },
+        { type: 'head', label: 'Zusatzübungen', hint: 'Im Anschluss an die App-Einheit. Bei Zeitmangel zuerst hier kürzen.' },
         ...strength(k.extra),
         { type: 'cardio', key: 'anhang', label: 'Zone 2 · Ausdauer-Anhang', min: w.anhang,
           dev: a ? DEV_STUDIO : ['Rudergerät', 'Crosstrainer', 'Ergometer'],

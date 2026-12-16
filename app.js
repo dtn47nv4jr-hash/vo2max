@@ -979,7 +979,7 @@ function renderMehr() {
     <details><summary>Haltung</summary><ul>
       <li>Bei allen Oberkörperübungen: Schultern nach hinten-unten, Kopf nach hinten (Kinn leicht zurück). Die Übungen gehen auch einarmig.</li>
       <li>Haltungsübungen zuhause Mo · Mi · Fr · So (jeden 2. Tag): Frontziehen, Rudern und Außenrotation mit Theraband je 2 × 15, Bodendrücken 2 × 10 s.</li>
-      <li>Hüftmaschine: Abduktion Di und Do fordernd, Adduktion Do weniger intensiv.</li></ul></details>
+      <li>Hüftmaschine: Abduktion Di und Do fordernd und fester Teil der Einheit, Adduktion Do weniger intensiv als Zusatzübung.</li></ul></details>
     <details><summary>Gewichte steigern</summary><ul>
       <li>Alle Sätze am oberen Ende sauber geschafft → nächstes Mal +2,5 kg (Oberkörper) bzw. +5 kg (Beinpresse, Hip Thrust, Beinbeuger, Hüftmaschine), Kurzhanteln eine Stufe.</li>
       <li>Danach wieder am unteren Ende der Wiederholungen beginnen.</li></ul></details>
@@ -993,7 +993,7 @@ function renderMehr() {
       <li>Intervalle erst nach ärztlicher Freigabe (Belastungs-EKG bis zur Ausbelastung).</li>
       <li>Vorschlag auf Basis deiner Daten, kein ärztlicher Trainingsplan.</li></ul></details>
   </section>
-  <p class="foot muted">Version 1.11 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
+  <p class="foot muted">Version 1.11.1 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
   return h;
 }
 
