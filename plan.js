@@ -46,10 +46,24 @@ const EX = {
   // seit 1.11: Hüftmaschine – Abduktion fordernd (Di und Do, seit 1.11.1 Pflicht in der App-Vorlage), Adduktion weniger intensiv (nur Do, Zusatz)
   abduktion:     { name: 'Hüftabduktion (Maschine)', since: NEU_AB, reps: [12, 12, 12], range: '10–12', kg: 0, step: 5, hint: 'Fordernd: die letzten Wiederholungen sollen schwer fallen. Aufrecht sitzen, Rücken an der Lehne, Polster außen am Knie. Knie nach außen drücken, 1 s halten, langsam zurück (3 s).' + HALTUNG },
   adduktion:     { name: 'Hüftadduktion (Maschine)', extra: true, since: NEU_AB, reps: [15, 15], range: '12–15', kg: 0, step: 5, hint: 'Weniger intensiv als die Abduktion: leichtes Gewicht, 2–3 Wdh. „im Tank“. Polster innen am Knie, kontrolliert zusammendrücken, langsam öffnen (3 s). Nur schmerzfrei.' + HALTUNG },
+  // seit 1.12: „Zuhause Mark“ an Studiotagen – Bodyweight nach Mark Lauren statt Kraft A/B im Studio
+  mk_liegestuetz: { name: 'Liegestütz erhöht', home: true, reps: [12, 10, 8], range: '8–12', kg: 0, step: 0, bw: true, hint: 'Ersetzt die Brustpresse (Mark Lauren „Push-ups“): Hände auf Tisch, Bank oder Sofalehne, Körper eine Linie, langsam ablassen (2–3 s). Schaffst du überall die obere Zahl → nächstes Mal tiefere Auflage, zuletzt Boden.' + HALTUNG },
+  mk_kniebeuge:   { name: 'Kniebeuge zum Stuhl', home: true, reps: [15, 12, 12], range: '12–15', kg: 0, step: 2, bw: true, hint: 'Ersetzt die Beinpresse (Mark Lauren „Squats“): Po kurz an die Stuhlkante, ohne abzusitzen. Hoch zügig, runter langsam (3 s). Zu leicht → Hantel vor die Brust (kg eintragen).' },
+  mk_rudern:      { name: 'Rudern mit Band', home: true, reps: [15, 12, 12], range: '12–15', kg: 0, step: 0, bw: true, hint: 'Ersetzt die Rudermaschine (statt Mark Laurens „Let Me Ins“ am Türrahmen): Band in Brusthöhe am Türanker, Ellbogen eng zum Körper ziehen, Schulterblätter zusammen. Zu leicht → stärkeres Band oder einen Schritt weiter weg.' + HALTUNG + EINARMIG },
+  mk_hueftheben:  { name: 'Hüftheben', home: true, reps: [15, 15, 15], range: '12–15', kg: 0, step: 0, bw: true, hint: 'Ersetzt Beinbeuger und Hip Thrust: Rückenlage, Füße hüftbreit, Becken hoch bis Knie–Hüfte–Schulter eine Linie bilden, oben 1 s halten. Zu leicht → einbeinig (rechts zuerst, beide Seiten gleich oft) oder Hantel aufs Becken.' },
+  mk_ruecken:     { name: 'Rückenstrecken in Bauchlage', home: true, reps: [12, 12], range: '10–12', kg: 0, step: 0, bw: true, hint: 'Ersetzt die Hyperextensions: Bauchlage auf der Matte, Arme in U-Halte, Brust und Arme leicht anheben, 2 s halten. Blick zum Boden, Nacken lang.' + HALTUNG },
+  mk_abduktion:   { name: 'Hüftabduktion mit Band', home: true, reps: [15, 15, 15], range: '12–15 je Seite', kg: 0, step: 0, bw: true, hint: 'Ersetzt die Abduktionsmaschine (Pflicht laut Lumedis): Band über den Knien, Seitlage, Knie 90° – oberes Knie öffnen, 1 s halten, langsam zurück. Fordernd: die letzten Wiederholungen sollen schwer fallen; zu leicht → stärkeres Band oder gestrecktes Bein seitlich heben.' },
+  mk_klimmzug:    { name: 'Klimmzug mit Fußhilfe', home: true, reps: [8, 6, 6], range: '5–8', kg: 0, step: 0, bw: true, hint: 'Ersetzt den Latzug: an der Klimmzugstange, Füße auf einem Stuhl oder am Boden – nur so viel Beinhilfe wie nötig. Steigerung: weniger Hilfe, dann nur langsam ablassen (3–5 s).' + HALTUNG },
+  mk_kreuzheben:  { name: 'Einbeiniges Kreuzheben', home: true, reps: [10, 10], range: '8–10 je Bein', kg: 0, step: 0, bw: true, hint: 'Ersetzt den Beinbeuger (Mark Lauren „Single-Leg Deadlift“): auf einem Bein, Oberkörper gerade nach vorn neigen, hinteres Bein lang nach hinten, anfangs eine Hand an Stuhl oder Wand. Rechts zuerst, beide Seiten gleich oft. Zugleich Balance-Training; zu leicht → Hantel in die Hand (kg eintragen).' },
+  mk_adduktion:   { name: 'Hüftadduktion im Seitliegen', home: true, extra: true, reps: [15, 15], range: '12–15 je Seite', kg: 0, step: 0, bw: true, hint: 'Weniger intensiv als die Abduktion: Seitlage, oberes Bein vor dem Körper aufgestellt, unteres gestrecktes Bein langsam heben und senken (3 s). Alternativ Kissen zwischen den Knien zusammendrücken, 5 s halten. Nur schmerzfrei.' },
 };
 
 const KRAFT_A = { app: ['latzug_a', 'beinpresse', 'rudermaschine', 'brustpresse_a', 'beinbeuger_a', 'hyperext', 'abduktion'], extra: ['hipthrust', 'waden'] };
 const KRAFT_B = { app: ['latzug_b', 'goblet', 'rudern_l', 'rudern_r', 'brustpresse_b', 'beinbeuger_b', 'abduktion'], extra: ['adduktion', 'bulgarian_l', 'bulgarian_r', 'seitheben', 'beineheben'] };
+
+// Zuhause Mark an Studiotagen (seit 1.12): gleiche Muskelgruppen wie Kraft A/B, Pflicht-Abduktion, Split Squats rechts zuerst
+const MARK_A = { main: ['mk_liegestuetz', 'mk_kniebeuge', 'mk_rudern', 'mk_hueftheben', 'mk_ruecken', 'mk_abduktion'], extra: ['waden'] };
+const MARK_B = { main: ['mk_klimmzug', 'bulgarian_r', 'bulgarian_l', 'mk_liegestuetz', 'mk_kreuzheben', 'mk_abduktion'], extra: ['mk_adduktion', 'seitheben', 'beineheben'] };
 
 const DEV_STUDIO = ['Ergometer', 'Rudergerät', 'Crosstrainer'];
 const DEV_OUT = ['Rad outdoor', 'Gehen outdoor', 'Schwimmen', 'Nordic Walking', 'Lauf-Geh-Wechsel'];
@@ -166,10 +180,12 @@ function dayTitle(day, mode = 'normal') {
     case 'walk':   return { title: 'Frei', sub: day.date >= NEU_AB ? 'Haltungsübungen zuhause · nach dem Essen 10–15 min gehen' : 'Alltag: nach dem Essen 10–15 min gehen' };
     case 'krafta': return mode === 'minimal'
       ? { title: 'Minimalprogramm', sub: 'Kraftzirkel ohne Geräte statt Kraft A', dur: '20–40 min' }
+      : mode === 'homeMark' ? { title: 'Zuhause Mark · Kraft A', sub: 'Bodyweight nach Mark Lauren statt Studio + Zone 2', dur: '~60 min' }
       : { title: 'Kraft A + Zone 2', sub: 'Studio · App „Ganzkörper mit Beinpresse“', dur: '~80 min' };
     case 'z2out':  return { title: 'Zone 2 draußen', sub: 'Rad, zügig gehen mit Steigungen oder Schwimmbad', dur: `${w.mi} min` };
     case 'kraftb': return mode === 'minimal'
       ? { title: 'Minimalprogramm', sub: 'Kraftzirkel ohne Geräte statt Kraft B', dur: '20–40 min' }
+      : mode === 'homeMark' ? { title: 'Zuhause Mark · Kraft B', sub: 'Bodyweight nach Mark Lauren statt Studio + Zone 2', dur: '~60 min' }
       : { title: 'Kraft B + Zone 2', sub: 'Studio · App „Ganzkörper mit Goblet Squats“', dur: '~80 min' };
     case 'opt':    return { title: 'Frei – optional locker', sub: day.date >= NEU_AB ? 'Haltungsübungen zuhause · 30–45 min draußen, kein Muss' : '30–45 min draußen, kein Muss' };
     case 'free':   return { title: 'Frei', sub: 'Wochenplanung & Einkauf – Ruhetag vor dem Sonntag' };
@@ -210,6 +226,22 @@ function blocksForAll(day, mode = 'normal') {
     case 'kraftb': {
       if (mode === 'minimal') return minimal;
       const a = day.kind === 'krafta';
+      if (mode === 'homeMark') {
+        const m = a ? MARK_A : MARK_B;
+        const tagged = (ids, tag) => strength(ids).map(b => ({ ...b, tag }));
+        return [
+          { type: 'check', key: 'warmup', label: 'Aufwärmen', detail: '5–8 min · auf der Stelle marschieren, Arm- und Hüftkreisen, 10 lockere Kniebeugen' },
+          balance,
+          { type: 'head', label: a ? 'Kraft A zuhause · Bodyweight' : 'Kraft B zuhause · Bodyweight', hint: kraftHint(w) + ' Bodyweight: Fortschritt über die schwerere Stufe aus dem Übungshinweis statt über mehr Gewicht.' },
+          ...tagged(m.main, 'Zuhause'),
+          a ? { type: 'check', key: 'hang', label: 'Hängen an der Klimmzugstange', detail: '3 × 20–30 s (Füße dürfen den Boden berühren) – Griffkraft' }
+            : { type: 'check', key: 'bandpull', label: 'Band auseinanderziehen', detail: '2 × 15 · Arme gestreckt auf Brusthöhe, Schulterblätter zusammen' + HALTUNG },
+          { type: 'head', label: 'Zusatzübungen', hint: 'Bei Zeitmangel zuerst hier kürzen.' },
+          ...tagged(m.extra, 'Zusatz'),
+          { type: 'cardio', key: 'anhang', label: 'Zone 2 · Ausdauer-Anhang', min: w.anhang, dev: ['Gehen outdoor', 'Marschieren / Treppe', 'Mark Lauren'],
+            hint: 'Zügig gehen ab Haustür oder Treppe, Puls ~115–130. Alternativ ein Mark-Lauren-Video (Prep Cals) – Puls im Blick behalten.' },
+        ];
+      }
       const k = a ? KRAFT_A : KRAFT_B;
       return [
         { type: 'check', key: 'warmup', label: 'Aufwärmen', detail: a ? '8 min Ergometer locker' : '8 min Rudergerät oder Crosstrainer locker (Rudergerät ca. 35 W, Puls unter 120)' },

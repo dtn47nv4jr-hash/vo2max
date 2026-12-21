@@ -120,7 +120,7 @@ function prevTraining(date) {
   const s = state.sessions[addDays(date, -1)];
   if (!s || !hasProgress(s)) return null;
   const ex = Object.entries(s.ex).filter(([, a]) => a.some(x => x.ok)).map(([id]) => EX[id]?.name || id);
-  return { label: s.kind === 'sunday' && isHome(s.mode) ? 'Sonntag zuhause' : (KIND_NAME[s.kind] || s.kind), ex, kraft: ex.length > 0 };
+  return { label: s.kind === 'sunday' && isHome(s.mode) ? 'Sonntag zuhause' : (KIND_NAME[s.kind] || s.kind) + (isKraft(s.kind) && s.mode === 'homeMark' ? ' zuhause' : ''), ex, kraft: ex.length > 0 };
 }
 const prevText = t => (t ? `${t.label}${t.ex.length ? ` (${t.ex.join(', ')})` : ' – ohne Kraftübungen'}` : 'kein Training erfasst');
 const medText = m => [m.name.trim(), m.dose.trim(), m.time && `um ${m.time}`].filter(Boolean).join(' ') + (m.effect ? `, Wirkung ${m.effect}` : '');
@@ -416,7 +416,7 @@ function lastSets(id, before) {
 // Zuhause Mark (seit 1.8): Prep Cals 1–3, Cal. Session 1–10 und Stretch 1–3 laufen der Reihe nach durch –
 // gezählt werden frühere Zuhause-Mark-Sonntage mit Eintrag.
 function homeMarkCount(date) {
-  return Object.keys(state.sessions).filter(d => d < date && state.sessions[d].mode === 'homeMark' && hasProgress(state.sessions[d])).length;
+  return Object.keys(state.sessions).filter(d => d < date && state.sessions[d].kind === 'sunday' && state.sessions[d].mode === 'homeMark' && hasProgress(state.sessions[d])).length;
 }
 function sessionBlocks(day, s) {
   let blocks = blocksFor(day, s.mode);
@@ -502,7 +502,7 @@ function blockCat(b) {
   if (b.type === 'ex' || b.type === 'circuit') return 'kraft';
   if (b.type === 'intervals') return 'int';
   if (b.type === 'cardio') return 'aus';
-  return { warmup: 'warm', balance: 'bal', yoga: 'mob', hang: 'kraft', prepcals: 'kraft', calsession: 'aus', walk: 'aus', haltung: 'kraft' }[b.key] || 'aus';
+  return { warmup: 'warm', balance: 'bal', yoga: 'mob', hang: 'kraft', bandpull: 'kraft', prepcals: 'kraft', calsession: 'aus', walk: 'aus', haltung: 'kraft' }[b.key] || 'aus';
 }
 function dayCat(kind, mode, w) {
   if (isKraft(kind)) return 'kraft';
@@ -586,7 +586,7 @@ function exHTML(b, s, day) {
       <button class="tick" data-act="setok" data-i="${i}" aria-label="Satz ${i + 1} erledigt" aria-pressed="${x.ok}">✓</button>
     </div>`).join('');
   return `<div class="block ex" data-ex="${b.id}">
-    <div class="ex-top"><b>${esc(ex.name)}</b>${ex.extra ? '<span class="tag">Zusatz</span>' : '<span class="tag app">App</span>'}</div>
+    <div class="ex-top"><b>${esc(ex.name)}</b>${b.tag ? `<span class="tag">${esc(b.tag)}</span>` : ex.extra ? '<span class="tag">Zusatz</span>' : '<span class="tag app">App</span>'}</div>
     <div class="meta">${sets.length} × ${esc(repsText)} · ${startText}${ex.bw ? ' (Zusatzgewicht eintragbar)' : ''}</div>
     ${last ? `<div class="meta last">Letztes Mal ${fmtShort(last.date)}: ${esc(setsText(last.sets))}</div>` : ''}
     ${suggest}
@@ -709,7 +709,7 @@ function circuitHTML(s) {
 function modeSwitch(day, s) {
   const modes = [['normal', day.kind === 'sunday' ? 'Studio' : 'Normal']];
   if (isKraft(day.kind) || (day.kind === 'sunday' && day.week.iv)) modes.push(['easy', 'Locker (Ampel)']);
-  if (isKraft(day.kind)) modes.push(['minimal', 'Minimalprogramm']);
+  if (isKraft(day.kind)) modes.push(['minimal', 'Minimal'], ['homeMark', 'Zuhause Mark']); // Zuhause Mark seit 1.12
   if (day.kind === 'sunday') modes.push(['homeClaude', 'Zuhause Claude'], ['homeMark', 'Zuhause Mark']); // seit 1.8
   if (modes.length < 2) return '';
   return `<div class="seg" role="group" aria-label="Variante">${modes.map(([m, l]) =>
@@ -917,7 +917,7 @@ function renderVerlauf() {
     <thead><tr><th>Woche ab</th><th>Plan</th><th class="r">Ausdauer</th><th class="r">Kraft</th><th>Ampel</th></tr></thead>
     <tbody>${rows.join('')}</tbody></table></div></section>`;
   // Kraftwerte
-  const opts = Object.entries(EX).map(([id, e]) => `<option value="${id}" ${id === route.exercise ? 'selected' : ''}>${esc(e.name)}${KRAFT_A.app.includes(id) || KRAFT_A.extra.includes(id) ? ' (A)' : ' (B)'}</option>`).join('');
+  const opts = Object.entries(EX).map(([id, e]) => `<option value="${id}" ${id === route.exercise ? 'selected' : ''}>${esc(e.name)}${KRAFT_A.app.includes(id) || KRAFT_A.extra.includes(id) ? ' (A)' : e.home ? ' (zuhause)' : ' (B)'}</option>`).join('');
   const hist = Object.keys(state.sessions).sort().reverse()
     .map(d => ({ d, sets: state.sessions[d].ex?.[route.exercise] }))
     .filter(x => x.sets && x.sets.some(y => y.ok)).slice(0, 20);
@@ -993,7 +993,7 @@ function renderMehr() {
       <li>Intervalle erst nach ärztlicher Freigabe (Belastungs-EKG bis zur Ausbelastung).</li>
       <li>Vorschlag auf Basis deiner Daten, kein ärztlicher Trainingsplan.</li></ul></details>
   </section>
-  <p class="foot muted">Version 1.11.1 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
+  <p class="foot muted">Version 1.12 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
   return h;
 }
 
