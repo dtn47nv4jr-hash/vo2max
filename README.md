@@ -9,7 +9,7 @@ Persönliche Trainings-Web-App für das iPhone. Sie bietet jeden Tag die passend
 - Farben je Bereich (seit 1.9): Aufwärmen gelb, Kraft orange, Ausdauer blau, Intervalle rot, Balance violett, Beweglichkeit pink; jeder Baustein als farbige Kachel, Tage in der Wochenansicht mit Farbstreifen.
 - Schneller Satz (⚡) bei jeder Kraftübung wählbar: Gewicht etwa 55 %, 8 Wdh.; zählt nicht für den Fortschrittsvorschlag.
 - Rudergerät: Zeit, Strecke und Schläge vom Endbildschirm eintragen – die App rechnet Ø /500 m, Ø-Watt und Ø-Schlagzahl aus; eigener Hinweis zu Schlagzahl und Watt für Zone 2.
-- Kopfschmerz-Protokoll mit Schmerzmitteln, Nackenverspannung, Schlafposition, automatisch ergänztem Training am Vortag, Monatsübersicht und Bericht für den Arzt.
+- Kopfschmerz-Protokoll mit Schmerzmitteln (seit 1.13 auch nachträglich: „+ Kopfschmerz eintragen“ in der Tagesansicht jedes vergangenen Tages), Nackenverspannung, Schlafposition, automatisch ergänztem Training am Vortag, Monatsübersicht und Bericht für den Arzt.
 - Haltung (seit 1.11): Haltungsübungen zuhause Mo, Mi, Fr und So (Theraband: Frontziehen, Rudern, Außenrotation; Bodendrücken), Hüftabduktion Di und Do (seit 1.11.1 fester Teil der Einheit), Hüftadduktion Do als Zusatz; Haltungshinweis bei allen Oberkörperübungen.
 - Funktioniert nach dem ersten Laden komplett offline (Service Worker).
 - Alle Einträge bleiben im Speicher des Geräts; Export als JSON (Backup) und CSV (Excel) über das Teilen-Menü.

@@ -139,9 +139,11 @@ function dayLight(date) {
   return rank[a] >= rank[b] ? a : b;
 }
 
-function newHeadache() {
+// seit 1.13 auch nachträglich: ein früherer Tag startet ohne Uhrzeit und ohne Beginn-Auswahl
+function newHeadache(date = todayISO()) {
+  const now = date === todayISO();
   const e = {
-    id: 'h' + Date.now().toString(36), date: todayISO(), time: nowTime(), onset: new Date().getHours() < 10 ? 'wake' : 'day', end: '', pain: null,
+    id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date, time: now ? nowTime() : '', onset: now ? (new Date().getHours() < 10 ? 'wake' : 'day') : '', end: '', pain: null,
     loc: [], side: '', neck: '', kind: [], sym: [], pos: '', alc: null, coffee: null, sleep: null, prior: [], meds: [], note: '',
   };
   state.headaches.push(e);
@@ -156,7 +158,7 @@ function editHeadache(act, t) {
   switch (act) {
     case 'ha-set': e[k] = k === 'pain' ? Number(v) : (['side', 'neck', 'pos'].includes(k) && e[k] === v ? '' : v); break;
     case 'ha-tog': e[k] = e[k].includes(v) ? e[k].filter(x => x !== v) : [...e[k], v]; break;
-    case 'ha-med-add': e.meds.push({ name: '', dose: '', time: nowTime(), effect: '' }); break;
+    case 'ha-med-add': e.meds.push({ name: '', dose: '', time: e.date === todayISO() ? nowTime() : (e.time || ''), effect: '' }); break;
     case 'ha-med-del': e.meds.splice(i, 1); break;
     case 'ha-med-eff': e.meds[i].effect = e.meds[i].effect === v ? '' : v; break;
   }
@@ -191,7 +193,7 @@ function haDuration(e) {
 
 function haLine(e) {
   const meds = e.meds.map(m => m.name.trim()).filter(Boolean).join(', ');
-  return `${e.time || '–'} · ${nameOf(HA_ONSET, e.onset)} · Stärke ${e.pain ?? '–'}/10${meds ? ` · ${meds}` : ''}`;
+  return [e.time || '–', e.onset ? nameOf(HA_ONSET, e.onset) : '', `Stärke ${e.pain ?? '–'}/10`, meds].filter(Boolean).join(' · ');
 }
 
 function monthLine(ym) {
@@ -206,7 +208,7 @@ function kopfCard(date) {
   return `<section class="card ha">
     <h2>Kopfschmerz-Protokoll</h2>
     ${today.map(e => `<button class="row" data-act="ha-open" data-id="${e.id}"><span>${esc(haLine(e))}</span><span class="muted">ändern ›</span></button>`).join('')}
-    <div class="actions"><button class="ghost" data-act="ha-new">+ Kopfschmerz eintragen</button><button class="link" data-act="ha-list">Übersicht & Bericht ›</button></div>
+    <div class="actions"><button class="ghost" data-act="ha-new" data-d="${date}">+ Kopfschmerz eintragen</button><button class="link" data-act="ha-list">Übersicht & Bericht ›</button></div>
     <p class="hint">${monthLine(date.slice(0, 7))}</p>${medBanner(date.slice(0, 7))}
   </section>`;
 }
@@ -853,7 +855,7 @@ function renderTag() {
   if (day.kind === 'setup' || day.kind === 'pre') return h + '<section class="card"><p>Dieser Tag liegt vor dem Planstart.</p></section>';
   const c = state.checkins[route.date];
   if (c) h += `<div class="ampel-mini"><span class="dot ${dayLight(route.date)}"></span>Ampel ${LIGHT_NAME[dayLight(route.date)]} · Ruhepuls ${c.rhr ?? '–'}</div>`;
-  return h + sessionHTML(day);
+  return h + sessionHTML(day) + (route.date <= todayISO() ? kopfCard(route.date) : '');
 }
 
 function renderWoche() {
@@ -993,7 +995,7 @@ function renderMehr() {
       <li>Intervalle erst nach ärztlicher Freigabe (Belastungs-EKG bis zur Ausbelastung).</li>
       <li>Vorschlag auf Basis deiner Daten, kein ärztlicher Trainingsplan.</li></ul></details>
   </section>
-  <p class="foot muted">Version 1.12 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
+  <p class="foot muted">Version 1.13 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
   return h;
 }
 
@@ -1394,7 +1396,7 @@ view.addEventListener('click', e => {
     case 'open-day': go('tag', { date: t.dataset.d, back: route.tab === 'tag' ? route.back : route.tab }); break;
     case 'back': go(route.back); break;
     case 'week': route.weekOffset = t.dataset.d === '0' ? 0 : route.weekOffset + Number(t.dataset.d); render(); break;
-    case 'ha-new': go('kopfedit', { hid: newHeadache().id, back: route.tab }); break;
+    case 'ha-new': go('kopfedit', { hid: newHeadache(t.dataset.d || todayISO()).id, back: route.tab }); break;
     case 'ha-open': go('kopfedit', { hid: t.dataset.id, back: route.tab }); break;
     case 'ha-list': go('kopf', { kopfBack: route.tab }); break;
     case 'ha-back': go(route.kopfBack || 'verlauf'); break;
@@ -1440,6 +1442,7 @@ function onField(e) {
     else if (['alc', 'coffee', 'sleep'].includes(t.dataset.h)) h[t.dataset.h] = num(v);
     else h[t.dataset.h] = v;
     save();
+    if (t.dataset.h === 'date' && e.type === 'change') render();
     return;
   }
   if (t.dataset.f) {
