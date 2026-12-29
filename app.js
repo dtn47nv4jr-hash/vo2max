@@ -948,6 +948,7 @@ function renderMehr() {
   </section>`;
   h += `<section class="card"><h2>Pausen-Timer</h2>
     <label class="field">Satzpause<select data-set="pause">${PAUSES.map(p => `<option value="${p}" ${p === pauseLength() ? 'selected' : ''}>${p ? `${p} Sekunden` : 'Aus'}</option>`).join('')}</select></label>
+    <label class="field">Ton der Satzpause<select data-set="mix"><option value="1" ${st.mix !== false ? 'selected' : ''}>Hörbuch/Musik weiterlaufen lassen</option><option value="0" ${st.mix === false ? 'selected' : ''}>Ton auch bei Stummschaltung (pausiert Hörbuch)</option></select></label>
     <p class="hint">Startet, sobald du einen Satz abhakst; Antippen beendet die Pause. Beim einarmigen Rudern erst nach beiden Seiten. Die letzten 3 Sekunden zählt ein Piepton herunter, am Ende ein langer Ton und 3 Sekunden Blinken – solange die App offen ist. Die Lautstärke regeln die Lautstärketasten. Während der Pause bleibt der Bildschirm an.</p>
   </section>`;
   h += `<section class="card"><h2>Darstellung</h2>
@@ -995,7 +996,7 @@ function renderMehr() {
       <li>Intervalle erst nach ärztlicher Freigabe (Belastungs-EKG bis zur Ausbelastung).</li>
       <li>Vorschlag auf Basis deiner Daten, kein ärztlicher Trainingsplan.</li></ul></details>
   </section>
-  <p class="foot muted">Version 1.13 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
+  <p class="foot muted">Version 1.14 · funktioniert offline · keine Daten verlassen das Gerät, außer du exportierst sie.</p>`;
   return h;
 }
 
@@ -1066,8 +1067,9 @@ function nextUp(s, day, id, i) {
 // zwischendurch aus, hält iOS den alten Audio-Kontext an – dann bei jedem Tipp neu anlegen.
 function unlockAudio() {
   try {
-    // Als Wiedergabe angemeldet: Ton auch bei stummgeschaltetem iPhone, mit Medienlautstärke
-    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    // seit 1.14: Standard „ambient“ – Hörbuch/Musik laufen weiter, Piepser werden darübergelegt
+    // (folgt dem Stummschalter). „playback“ nur auf Wunsch: Ton auch stumm, pausiert aber andere Wiedergaben.
+    if (navigator.audioSession) navigator.audioSession.type = state.settings.mix === false ? 'playback' : 'ambient';
     if (audio && audio.state !== 'running') { audio.close?.().catch(() => {}); audio = null; }
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state !== 'running') audio.resume();
@@ -1492,6 +1494,7 @@ function onField(e) {
       case 'freigabeOn': st.freigabe = t.checked ? todayISO() : null; break;
       case 'freigabe': if (t.value) st.freigabe = t.value; break;
       case 'pause': st.pause = Number(t.value); if (!st.pause) stopPause(); break;
+      case 'mix': st.mix = t.value === '1'; break;
       case 'theme': st.theme = t.value; break;
     }
     save();

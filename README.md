@@ -2,7 +2,7 @@
 
 Persönliche Trainings-Web-App für das iPhone. Sie bietet jeden Tag die passende Einheit aus einem 12-Wochen-Plan an (Kraft, Zone 2, Intervalle nach ärztlicher Freigabe) und speichert Gewichte, Zeiten, Puls und die morgendliche Erholungsampel.
 
-- Pausen-Timer zwischen den Sätzen (60, 90 oder 120 s), startet beim Abhaken eines Satzes; am Ende Countdown-Ton 3-2-1, langer Schlusston und 3 Sekunden Blinken.
+- Pausen-Timer zwischen den Sätzen (60, 90 oder 120 s), startet beim Abhaken eines Satzes; am Ende Countdown-Ton 3-2-1, langer Schlusston und 3 Sekunden Blinken. Seit 1.14 laufen Hörbuch oder Musik dabei weiter (Ton folgt dann dem Stummschalter); unter „Mehr“ umschaltbar.
 - Watt, Trittfrequenz und Widerstandsstufe an den Studiogeräten sowie Einbeinstand in Sekunden je Bein, jeweils mit dem letzten Wert zum Vergleich.
 - Monatlicher 30-Sekunden-Aufstehtest im Balance-Block am Sonntag; Bulgarian Split Squats je Bein getrennt erfasst (seit 1.7).
 - Sonntag auch zuhause: „Zuhause Claude“ (Zone-2-Zirkel mit Band und Hanteln) oder „Zuhause Mark“ (Mark-Lauren-Videos der Reihe nach, dazu Balance, Griff und Stretch), seit 1.8. Seit 1.12 auch Di und Do: „Zuhause Mark“ als Bodyweight-Variante von Kraft A und B (Liegestütz, Kniebeuge, Rudern mit Band, Hüftheben, Klimmzug mit Fußhilfe, Split Squats, einbeiniges Kreuzheben, Hüftabduktion mit Band).
